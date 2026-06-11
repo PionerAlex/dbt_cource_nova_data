@@ -1,0 +1,170 @@
+version: 2
+
+sources:
+  - name: smartphone_catalog
+    description: "Каталог моделей смартфонов с характеристиками"
+    schema: smartphones
+    tables:
+      - name: smartphone_cleaned_v5
+        description: "Таблица с данными о смартфонах"
+        columns:
+          - name: brand_name
+            description: "Название бренда"
+            type: string
+            example: "oneplus, samsung, apple, xiaomi"
+
+          - name: model
+            description: "Модель устройства"
+            type: string
+            example: "OnePlus 11 5G, iPhone 14, Galaxy S23 Ultra"
+
+          - name: price
+            description: "Цена смартфона"
+            type: integer
+            unit: "RUB"
+            example: 54999
+
+          - name: rating
+            description: "Рейтинг устройства"
+            type: float
+            nullable: true
+            minimum: 0
+            maximum: 100
+            example: 89.0
+
+          - name: has_5g
+            description: "Поддержка сетей пятого поколения (5G)"
+            type: boolean
+            example: true
+
+          - name: has_nfc
+            description: "Наличие модуля NFC"
+            type: boolean
+            example: true
+
+          - name: has_ir_blaster
+            description: "Наличие ИК-порта"
+            type: boolean
+            example: false
+
+          - name: processor_brand
+            description: "Бренд процессора"
+            type: string
+            enum:
+              [
+                "snapdragon",
+                "bionic",
+                "dimensity",
+                "exynos",
+                "helio",
+                "google",
+                "tiger",
+                "unisoc",
+                "kirin",
+              ]
+            example: "snapdragon"
+
+          - name: num_cores
+            description: "Количество ядер процессора"
+            type: integer
+            example: 8
+
+          - name: processor_speed
+            description: "Максимальная тактовая частота процессора в ГГц"
+            type: float
+            nullable: true
+            unit: "GHz"
+            example: 3.2
+
+          - name: battery_capacity
+            description: "Ёмкость аккумулятора"
+            type: float
+            unit: "mAh"
+            example: 5000.0
+
+          - name: fast_charging_available
+            description: "Наличие быстрой зарядки (1 - есть, 0 - нет)"
+            type: integer
+            enum: [0, 1]
+            example: 1
+
+          - name: fast_charging
+            description: "Мощность быстрой"
+            type: float
+            nullable: true
+            unit: "W"
+            example: 100.0
+
+          - name: ram_capacity
+            description: "Объём оперативной памяти"
+            type: float
+            unit: "GB"
+            example: 12.0
+
+          - name: internal_memory
+            description: "Объём встроенного хранилища"
+            type: float
+            unit: "GB"
+            example: 256.0
+
+          - name: screen_size
+            description: "Диагональ экрана в дюймах"
+            type: float
+            unit: "inches"
+            example: 6.7
+
+          - name: refresh_rate
+            description: "Частота обновления экрана"
+            type: integer
+            unit: "Hz"
+            example: 120
+
+          - name: resolution
+            description: "Разрешение экрана"
+            type: string
+            example: "1440 x 3216"
+
+          - name: num_rear_cameras
+            description: "Количество основных камер"
+            type: integer
+            example: 3
+
+          - name: num_front_cameras
+            description: "Количество фронтальных камер"
+            type: float
+            nullable: true
+            example: 1.0
+
+          - name: os
+            description: "Операционная система"
+            type: string
+            enum: ["android", "ios", "other"]
+            example: "android"
+
+          - name: primary_camera_rear
+            description: "Разрешение основной камеры в мегапикселях"
+            type: float
+            nullable: true
+            unit: "MP"
+            example: 50.0
+
+          - name: primary_camera_front
+            description: "Разрешение фронтальной камеры в мегапикселях"
+            type: float
+            nullable: true
+            unit: "MP"
+            example: 16.0
+
+          - name: extended_memory_available
+            description: "Расширения памяти через карту (1 - есть, 0 - нет)"
+            type: integer
+            nullable: true
+            enum: [0, 1]
+            example: 1
+
+          - name: extended_upto
+            description: "Максимальный объём карты памяти"
+            type: float
+            nullable: true
+            unit: "GB"
+            example: 1024.0
